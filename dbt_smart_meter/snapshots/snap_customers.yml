@@ -1,0 +1,11 @@
+version: 2
+
+snapshots:
+  - name: snap_customers
+    relation: ref('stg_customers_daily')
+    config:
+      schema: dbt_snapshots
+      unique_key: customer_id
+      strategy: timestamp
+      updated_at: last_changed_at
+      hard_deletes: ignore

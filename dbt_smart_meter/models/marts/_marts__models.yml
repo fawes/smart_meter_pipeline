@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "Customer SCD Type 2 dimension with Kimball -1 unknown member."
+    columns:
+      - name: customer_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: is_current
+        data_tests:
+          - not_null
+
+  - name: dim_meter
+    description: "Meter dimension supporting late-arriving inferred stub healing."
+    columns:
+      - name: meter_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: meter_id
+        data_tests:
+          - unique
+          - not_null
+      - name: is_inferred
+        data_tests:
+          - not_null
+
+  - name: dim_date
+    description: "Date dimension derived from event timestamps."
+    columns:
+      - name: date_sk
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_meter_readings
+    description: "Validated 30-minute meter consumption facts with surrogate keys."
+    columns:
+      - name: reading_id
+        data_tests:
+          - unique
+          - not_null
+      - name: meter_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_meter')
+                field: meter_sk
+      - name: customer_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_sk
+      - name: date_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_sk
+      - name: kwh_consumed
+        data_tests:
+          - not_null
