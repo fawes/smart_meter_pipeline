@@ -1,0 +1,10 @@
+smart_meter_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../warehouse.duckdb"
+      schema: dbt_dev
+      threads: 4
+      extensions:
+        - parquet

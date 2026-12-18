@@ -5,3 +5,7 @@ __pycache__/
 *.duckdb.wal
 data/
 .vscode/
+# dbt artifacts
+dbt_smart_meter/target/
+dbt_smart_meter/dbt_packages/
+dbt_smart_meter/logs/

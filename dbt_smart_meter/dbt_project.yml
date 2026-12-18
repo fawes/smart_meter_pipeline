@@ -1,0 +1,23 @@
+name: "smart_meter_dbt"
+version: "1.0.0"
+profile: "smart_meter_dbt"
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  smart_meter_dbt:
+    staging:
+      +schema: dbt_staging
+      +materialized: view
+    silver:
+      +schema: dbt_silver
+      +materialized: table
+    marts:
+      +schema: dbt_gold
+      +materialized: table
