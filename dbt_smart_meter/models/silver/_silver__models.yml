@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: silver_meter_readings
+    description: "Deduplicated, non-negative smart meter readings ready for Gold Star Schema."
+    columns:
+      - name: reading_id
+        data_tests:
+          - unique
+          - not_null
+      - name: quality_flag
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['VALID', 'FIRST_READING']
+      - name: kwh_consumed
+        data_tests:
+          - not_null
+
+  - name: quarantine_meter_readings
+    description: "Dead-letter quarantine table isolating negative odometer jumps."
+    columns:
+      - name: reading_id
+        data_tests:
+          - unique
+          - not_null
+      - name: quarantine_reason
+        data_tests:
+          - not_null
